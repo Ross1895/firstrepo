@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank of Ireland - 2027 Strategic Pivot BI Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            /* Official Bank of Ireland Colour Scheme */
+            --boi-navy: #002244;       /* Primary Branding */
+            --boi-blue: #0055aa;       /* Secondary */
+            --boi-light-blue: #00a0e3; /* Accent / Digital */
+            --boi-teal: #009b91;       /* Sustainability / ESG */
+            --boi-white: #ffffff;
+            --boi-gray-bg: #f4f7f9;    /* UI Background */
+            --boi-gray-text: #555555;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: var(--boi-gray-bg);
+            margin: 0;
+            color: var(--boi-navy);
+        }
+
+        header {
+            background-color: var(--boi-navy);
+            color: var(--boi-white);
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 5px solid var(--boi-light-blue);
+        }
+
+        .container {
+            padding: 2rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* KPI Style */
+        .kpi-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .kpi-card {
+            background: var(--boi-white);
+            padding: 1.5rem;
+            border-radius: 4px; /* BOI uses sharper edges in reports */
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            text-align: left;
+            border-left: 6px solid var(--boi-blue);
+        }
+
+        .kpi-card h3 {
+            margin: 0;
+            font-size: 0.85rem;
+            color: var(--boi-gray-text);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .kpi-card .value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+            color: var(--boi-navy);
+        }
+
+        .kpi-card .target-label {
+            font-size: 0.8rem;
+            color: var(--boi-teal);
+            font-weight: 600;
+        }
+
+        /* Chart Grid */
+        .chart-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .chart-container {
+            background: var(--boi-white);
+            padding: 2rem;
+            border-radius: 4px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        /* Strategic Pillars Section */
+        .strategy-box {
+            background: var(--boi-navy);
+            color: var(--boi-white);
+            padding: 2rem;
+            border-radius: 4px;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .pillar h2 {
+            color: var(--boi-light-blue);
+            font-size: 1.2rem;
+            border-bottom: 1px solid var(--boi-blue);
+            padding-bottom: 0.5rem;
+        }
+
+        .pillar p {
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 900px) {
+            .chart-grid, .strategy-box { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div>
+        <h1 style="margin:0; font-size: 1.8rem;">Bank of Ireland</h1>
+        <span style="font-size: 0.9rem; opacity: 0.8;">Business Intelligence: 2027 Strategy Pivot</span>
+    </div>
+    <div style="text-align: right;">
+        <div style="font-weight: bold;">Status: On Track</div>
+        <div style="font-size: 0.8rem;">Updated: July 2025</div>
+    </div>
+</header>
+
+<div class="container">
+    <!-- Row 1: Key Financial Targets -->
+    <div class="kpi-row">
+        <div class="kpi-card">
+            <h3>Return on Tangible Equity</h3>
+            <div class="value">16.8%</div>
+            <div class="target-label">2027 TARGET: >17%</div>
+        </div>
+        <div class="kpi-card" style="border-left-color: var(--boi-light-blue);">
+            <h3>Net Interest Income (FY25)</h3>
+            <div class="value">>€3.3bn</div>
+            <div class="target-label">2027 OUTLOOK: c.€3.5bn</div>
+        </div>
+        <div class="kpi-card" style="border-left-color: var(--boi-teal);">
+            <h3>Cost-to-Income Ratio</h3>
+            <div class="value">48%</div>
+            <div class="target-label">TARGET: <50%</div>
+        </div>
+        <div class="kpi-card" style="border-left-color: var(--boi-navy);">
+            <h3>Capital Generation</h3>
+            <div class="value">310bps</div>
+            <div class="target-label">ANNUAL TARGET: 250-270bps</div>
+        </div>
+    </div>
+
+    <!-- Row 2: Charts -->
+    <div class="chart-grid">
+        <div class="chart-container">
+            <canvas id="niiPath"></canvas>
+        </div>
+        <div class="chart-container">
+            <canvas id="wealthGrowth"></canvas>
+        </div>
+        <div class="chart-container">
+            <canvas id="loanMix"></canvas>
+        </div>
+        <div class="chart-container">
+            <canvas id="esgProgress"></canvas>
+        </div>
+    </div>
+
+    <!-- Row 3: Strategic Summary -->
+    <div class="strategy-box">
+        <div class="pillar">
+            <h2>Stronger Relationships</h2>
+            <p><strong>Mortgage Leadership:</strong> Maintained 40% market share in Ireland [7, 8].</p>
+            <p><strong>Customer Satisfaction:</strong> Personal RNPS record high of +30 [5].</p>
+        </div>
+        <div class="pillar">
+            <h2>Simpler Business</h2>
+            <p><strong>Efficiency:</strong> Maintain operating costs at <strong>c.€2bn</strong> through 2027 [9, 10].</p>
+            <p><strong>Digital:</strong> 80% of PCA customers are now digitally active [5].</p>
+        </div>
+        <div class="pillar">
+            <h2>Sustainable Company</h2>
+            <p><strong>Lending:</strong> €15.5bn sustainable lending achieved (Target €30bn by 2030) [5, 11].</p>
+            <p><strong>Housing:</strong> Support for 30,000 homes in Ireland by 2027 [12].</p>
+        </div>
+    </div>
+    
+    <p style="font-size: 0.7rem; color: #888; margin-top: 1rem;">Data sources: BOI Annual Report 2024, Interim Report 2025, and Q3 Management Statements.</p>
+</div>
+
+<script>
+    // Configuration for BOI Branding
+    const boiPalette = {
+        navy: '#002244',
+        blue: '#0055aa',
+        lightBlue: '#00a0e3',
+        teal: '#009b91',
+        gray: '#e1e1e1'
+    };
+
+    Chart.defaults.color = '#002244';
+    Chart.defaults.font.family = "'Segoe UI', sans-serif";
+
+    // 1. NII Trajectory Chart
+    new Chart(document.getElementById('niiPath'), {
+        type: 'line',
+        data: {
+            labels: ['2023', '2024', '2025 (Guidance)', '2026 (Outlook)', '2027 (Target)'],
+            datasets: [{
+                label: 'Net Interest Income (€ Billion)',
+                data: [3.7, 3.6, 3.3, 3.35, 3.5],
+                borderColor: boiPalette.blue,
+                backgroundColor: boiPalette.lightBlue,
+                tension: 0.1,
+                fill: false,
+                pointRadius: 5
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { title: { display: true, text: 'NII Resilience & Growth Path' } }
+        }
+    });
+
+    // 2. Wealth & Insurance AUM Growth
+    new Chart(document.getElementById('wealthGrowth'), {
+        type: 'bar',
+        data: {
+            labels: ['FY23 Actual', 'FY24 Actual', 'H1 25 Actual', '2027 Target'],
+            datasets: [{
+                label: 'AUM (€ Billion)',
+                data: [46.1, 54.8, 55.6, 71.2],
+                backgroundColor: [boiPalette.lightBlue, boiPalette.blue, boiPalette.navy, boiPalette.teal]
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { 
+                title: { display: true, text: 'Wealth AUM (CAGR Target 7-8%)' },
+                legend: { display: false }
+            }
+        }
+    });
+
+    // 3. Loan Book Segment Mix (FY24 Data)
+    new Chart(document.getElementById('loanMix'), {
+        type: 'doughnut',
+        data: {
+            labels: ['Mortgages', 'SME & Corporate', 'Property & Construction', 'Consumer'],
+            datasets: [{
+                data: [13-16],
+                backgroundColor: [boiPalette.navy, boiPalette.blue, boiPalette.lightBlue, boiPalette.teal]
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { 
+                title: { display: true, text: 'Loan Portfolio Mix (%)' },
+                legend: { position: 'bottom' }
+            }
+        }
+    });
+
+    // 4. ESG Lending Target Progress
+    new Chart(document.getElementById('esgProgress'), {
+        type: 'bar',
+        data: {
+            labels: ['Actual (H1 25)', 'Target (2030)'],
+            datasets: [{
+                label: 'Sustainable Lending (€bn)',
+                data: [15.5, 30.0],
+                backgroundColor: boiPalette.teal,
+                borderRadius: 5,
+                barThickness: 50
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            plugins: { 
+                title: { display: true, text: 'Progress to €30bn ESG Lending' },
+                legend: { display: false }
+            },
+            scales: { x: { max: 35 } }
+        }
+    });
+</script>
+
+</body>
+</html>
